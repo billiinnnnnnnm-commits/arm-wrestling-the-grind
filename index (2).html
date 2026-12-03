@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="ARM WRESTLING: THE GRIND — rutina, racha y progreso desde casa.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>THE GRIND</title>
+<style>
+:root{--bg:#090b10;--panel:#131821;--panel2:#1a222e;--red:#ff3d4f;--red2:#b51e32;--muted:#98a4b5;--text:#f4f6fa;--line:#293241;--green:#71e0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a1420 0,transparent 48%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:560px;margin:auto;padding:18px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 20px}.brand{font-weight:950;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--red)}.tag{font-size:10px;color:#ff9aa4;border:1px solid #71313c;padding:5px 8px;border-radius:20px;letter-spacing:1px}
+.hero{background:linear-gradient(135deg,#24121a,#171c27 65%,#11151d);border:1px solid #55303a;border-radius:22px;padding:20px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:28px solid #ff3d4f12;border-radius:50%;right:-55px;top:-65px}.eyebrow{color:#ff8c98;font-size:11px;font-weight:800;letter-spacing:1.8px}.streak{font-size:46px;font-weight:950;line-height:1.1;margin:8px 0}.streak small{font-size:17px;color:#ff9aa4}.quote{color:#e2cbd0;margin:8px 0 0;font-weight:600}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:13px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section h2{font-size:15px;letter-spacing:.7px;margin:0}.muted{color:var(--muted);font-size:12px}.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,var(--red),#c9233d);color:white;font-weight:900;letter-spacing:.5px;box-shadow:0 8px 22px #ff3d4f25}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 13px;font-weight:700}.exercise{display:flex;gap:12px;align-items:center;margin:9px 0;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}.exercise .log-action{border:1px solid #ff6574;background:#351821;color:#ffdce0;border-radius:10px;padding:9px 10px;font-size:10px;font-weight:900;white-space:nowrap}.achievement.unlocked{border-color:#b88b35;background:#2b2415}.achievement.unlocked .num{background:#5a4319;color:#ffd36a}.achievement.locked{opacity:.78}.num{width:38px;height:38px;border-radius:11px;background:#3a1720;color:#ff8792;display:grid;place-items:center;font-weight:900;flex-shrink:0}.exinfo{flex:1;min-width:0}.exinfo b{display:block}.exinfo small{color:var(--muted)}.pill{font-size:10px;color:#ff9aa4;background:#3a1720;padding:4px 7px;border-radius:20px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#0d1119f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.tabs-inner{max-width:560px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.tab{border:0;background:none;color:#8792a2;padding:8px 2px;font-size:10px;font-weight:700}.tab strong{display:block;font-size:18px;margin-bottom:2px}.tab.active{color:#ff6574}.view{display:none}.view.active{display:block}.detail{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}.detail h3{margin:0 0 7px}.detail p{color:#c3cbd6;line-height:1.5;font-size:13px}.detail .dose{color:#ff9aa4;font-weight:800;font-size:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0c1118;color:white;border:1px solid var(--line);border-radius:11px;padding:12px}.days{display:flex;gap:7px;flex-wrap:wrap}.day{border:1px solid var(--line);background:#111722;color:#b9c3d0;border-radius:10px;padding:9px 11px}.day.on{border-color:var(--red);background:#3b1720;color:#fff}.notice{font-size:12px;color:var(--muted);line-height:1.5}.progress{height:8px;background:#293241;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff8a65);width:0}.done{border-color:#286344;background:#10251c}.done .num{background:#173b2a;color:var(--green)}.hidden{display:none!important}.timer{font-size:34px;font-weight:900;text-align:center;margin:12px}.foot{text-align:center;color:#687486;font-size:10px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="brand">ARM WRESTLING <span>///</span> THE GRIND</div><div class="tag">HOME EDITION</div></header>
+ <main>
+  <section id="home" class="view active">
+   <div class="hero"><div class="eyebrow">TU PROGRESO • TEMPORADA 01</div><div class="streak">🔥 <span id="streak">0</span> <small>días</small></div><div class="eyebrow">RACHA ACTUAL</div><p class="quote" id="quote">«La constancia se construye repetición a repetición.»</p></div>
+   <div class="stats"><div class="stat"><b id="xp">0</b><span>XP TOTAL</span></div><div class="stat"><b id="level">1</b><span>NIVEL</span></div><div class="stat"><b id="sessions">0</b><span>SESIONES</span></div></div>
+   <div class="section"><h2>SESIÓN DE HOY</h2><span class="muted" id="todayLabel"></span></div>
+   <div id="todayStatus" class="card"><b id="statusTitle">Tu siguiente sesión te espera.</b><p class="muted" id="statusText">Completa tu rutina programada para mantener la racha.</p><button class="primary" id="startBtn">EMPEZAR ENTRENAMIENTO</button></div>
+   <div class="section"><h2 id="homeTitle">EJERCICIOS DE LA SESIÓN</h2><span class="muted" id="homeCount"></span></div><div id="homeExercises"></div>
+  </section>
+  <section id="routine" class="view">
+   <div class="section"><h2 id="routineLabel">RUTINA EN CASA</h2><span class="pill">PLAN ROTATIVO</span></div>
+   <div class="days" id="planPicker"></div>
+   <p class="notice" id="routineHint">La aplicación alterna cuatro sesiones diferentes: A, B, C y D.</p>
+   <p class="notice">Usa una mancuerna ligera que puedas controlar sin dolor. Empieza sin prisa y deja varias repeticiones en reserva. No hagas intentos máximos.</p>
+   <div id="routineExercises"></div>
+   <div class="card"><b>Reglas de entrenamiento</b><p class="notice">Calienta suavemente 5 minutos. Descansa 60–90 segundos entre series. Detente si aparece dolor, hormigueo o molestia en muñeca, codo u hombro. Los días libres son parte del progreso.</p></div>
+   <button class="primary" id="routineDone">MARCAR SESIÓN COMPLETADA</button>
+  </section>
+  <section id="streakView" class="view">
+   <div class="section"><h2>RACHA Y LOGROS</h2></div>
+   <div class="hero"><div class="eyebrow">TU MEJOR MARCA</div><div class="streak">🏆 <span id="best">0</span> <small>días</small></div><p class="quote">Un día a la vez. No necesitas récords hoy; necesitas constancia.</p></div>
+   <div class="stats"><div class="stat"><b id="totalDays">0</b><span>DÍAS CUMPLIDOS</span></div><div class="stat"><b id="missed">0</b><span>SESIONES PERDIDAS</span></div><div class="stat"><b id="nextLevel">100</b><span>XP SIGUIENTE NIVEL</span></div></div>
+   <div class="section"><h2>PROGRESO DE NIVEL</h2></div><div class="card"><b id="levelName">Recluta</b><div class="progress"><i id="xpbar"></i></div><p class="notice" id="xptext">0 / 100 XP</p></div>
+   <div class="section"><h2>CALENDARIO RECIENTE</h2></div><div class="card" id="calendar"></div>
+  </section>
+
+  <section id="progress" class="view">
+   <div class="section"><h2>PROGRESIÓN RPG</h2><span class="pill">TEMPORADA 01</span></div><button class="primary" id="quickLogBtn" type="button">＋ REGISTRAR PESO</button>
+   <div class="hero"><div class="eyebrow">RANGO ACTUAL</div><div class="streak" id="rankName">RECLUTA</div><p class="quote" id="rankQuote">Cada sesión cuenta.</p></div>
+   <div class="stats"><div class="stat"><b id="progressXP">0</b><span>XP TOTAL</span></div><div class="stat"><b id="progressLevel">1</b><span>NIVEL</span></div><div class="stat"><b id="progressSessions">0</b><span>SESIONES</span></div></div>
+   <div class="card"><b>Experiencia del siguiente nivel</b><div class="progress"><i id="rpgBar"></i></div><p class="notice" id="rpgText">0 / 100 XP</p></div>
+   <div class="section"><h2>REGISTRO DE CARGAS</h2><span class="muted">Anota lo que utilizaste</span></div>
+   <div class="card">
+    <div class="field"><label>Ejercicio</label><select id="logExercise"></select></div>
+    <div class="field"><label>Peso utilizado (kg)</label><input id="logWeight" type="number" min="0" max="50" step="0.25" inputmode="decimal" placeholder="Ej. 2"></div>
+    <div class="field"><label>Nota opcional</label><input id="logNote" maxlength="80" placeholder="Ej. técnica controlada"></div>
+    <button class="primary" id="saveLog">GUARDAR REGISTRO</button>
+    <p class="notice">Registra solo cargas cómodas que puedas controlar. No necesitas aumentar el peso en cada sesión; la técnica y la ausencia de dolor son lo primero.</p>
+   </div>
+   <div class="section"><h2>HISTORIAL</h2><span class="muted" id="logCount">0 registros</span></div>
+   <div id="logHistory"></div>
+   <div class="section"><h2>LOGROS</h2></div><div id="achievements"></div>
+  </section>
+
+  <section id="settings" class="view">
+   <div class="section"><h2>CONFIGURACIÓN</h2></div>
+   <div class="card">
+    <div class="field"><label>Hora del recordatorio</label><input type="time" id="reminderTime" value="18:00"></div>
+    <div class="field"><label>Días de entrenamiento</label><div class="days" id="days"></div></div>
+    <button class="primary" id="saveSettings">GUARDAR Y ACTIVAR RECORDATORIO</button>
+    <p class="notice">Los avisos del navegador requieren permiso. Para recibirlos de forma fiable, instala la aplicación en la pantalla de inicio y permite las notificaciones. Algunos Android pueden limitar avisos si el navegador está cerrado; el recordatorio diario también se muestra dentro de la app.</p>
+   </div>
+   <div class="card"><b>Datos de la aplicación</b><p class="notice">Tu racha y tus sesiones se guardan en este dispositivo. No se envían a ningún servidor.</p><button class="secondary" id="exportBtn">Exportar mi progreso</button> <button class="secondary" id="resetBtn">Reiniciar datos</button></div>
+   <div class="foot">THE GRIND v2.5 • Plan rotativo A/B/C/D en casa</div>
+  </section>
+ </main>
+</div>
+<nav class="tabs"><div class="tabs-inner">
+ <button class="tab active" data-view="home"><strong>⌂</strong>INICIO</button>
+ <button class="tab" data-view="routine"><strong>⚔</strong>RUTINA</button>
+ <button class="tab" data-view="streakView"><strong>🔥</strong>RACHA</button>
+ <button class="tab" data-view="progress"><strong>🏆</strong>PROGRESO</button>
+ <button class="tab" data-view="settings"><strong>⚙</strong>AJUSTES</button>
+</div></nav>
+<script>
+const EX=[
+ {name:"Curl inverso",dose:"1–2 series × 8–12 repeticiones",gear:"Mancuerna ligera",desc:"De pie, sujeta la mancuerna con las palmas hacia abajo. Flexiona los codos sin balancearte y baja despacio. Mantén las muñecas rectas."},
+ {name:"Curl de martillo",dose:"1–2 series × 8–12 repeticiones",gear:"Mancuerna ligera",desc:"Sujeta la mancuerna con el pulgar hacia arriba. Flexiona el codo con control y baja lentamente, sin impulsarte."},
+ {name:"Pronación",dose:"1–2 series × 8 por lado",gear:"Carga muy ligera",desc:"Apoya el antebrazo y mantén el codo estable. Gira lentamente la palma hacia abajo dentro de un rango cómodo. No fuerces el giro."},
+ {name:"Supinación",dose:"1–2 series × 8 por lado",gear:"Carga muy ligera",desc:"Con el antebrazo apoyado, gira lentamente la palma hacia arriba y regresa con control. Usa muy poca resistencia."},
+ {name:"Extensión de muñeca",dose:"1–2 series × 10 repeticiones",gear:"Mancuerna ligera",desc:"Apoya el antebrazo con la palma hacia abajo y la mano fuera del borde. Eleva suavemente el dorso de la mano y baja despacio."},
+ {name:"Flexión de muñeca",dose:"1–2 series × 10 repeticiones",gear:"Mancuerna ligera",desc:"Apoya el antebrazo con la palma hacia arriba. Eleva la mano un poco y vuelve lentamente, sin dejar caer la carga."},
+ {name:"Agarre con toalla",dose:"2 series × 8 segundos",gear:"Una toalla",desc:"Enrolla una toalla y apriétala con firmeza moderada. Respira normalmente y suelta antes de que aparezca molestia."},
+ {name:"Movilidad de muñeca",dose:"1–2 minutos",gear:"Sin material",desc:"Haz círculos pequeños y lentos, abre y cierra las manos y mueve los dedos sin forzar."},
+ {name:"Curl de bíceps",dose:"1–2 series × 8–12 repeticiones",gear:"Mancuerna o mochila ligera",desc:"Mantén los codos cerca del cuerpo. Flexiona los brazos sin balancearte y baja lentamente."},
+ {name:"Remo con mochila",dose:"1–2 series × 8–12 repeticiones",gear:"Mochila ligera",desc:"Inclina un poco el torso con la espalda neutra. Lleva la mochila hacia el abdomen y baja con control."},
+ {name:"Flexiones contra pared",dose:"1–2 series × 8–12 repeticiones",gear:"Pared",desc:"Apoya las manos en la pared a la altura del pecho. Flexiona los codos acercando el cuerpo y empuja suavemente para volver."},
+ {name:"Elevación lateral sin peso",dose:"1–2 series × 8–10 repeticiones",gear:"Sin material",desc:"Eleva los brazos hacia los lados solo hasta una altura cómoda. Mantén hombros relajados y baja lentamente."},
+ {name:"Retracción escapular",dose:"2 series × 8 repeticiones",gear:"Sin material",desc:"De pie, lleva suavemente los omóplatos hacia atrás y luego relaja. No arquees la espalda ni eleves los hombros."},
+ {name:"Extensión de tríceps",dose:"1–2 series × 8–10 repeticiones",gear:"Sin peso o muy ligero",desc:"Mantén el codo cerca de la cabeza y extiende el brazo sin bloquearlo con fuerza. Si molesta el codo, omite el ejercicio."},
+ {name:"Apertura de dedos",dose:"2 series × 10 repeticiones",gear:"Liga suave opcional",desc:"Abre los dedos lentamente contra una resistencia muy suave o sin resistencia. Relaja entre repeticiones."},
+ {name:"Deslizamiento de pared",dose:"1–2 series × 8 repeticiones",gear:"Pared",desc:"Apoya los antebrazos en la pared y deslízalos hacia arriba dentro de un rango cómodo. Evita encoger los hombros."},
+ {name:"Bisagra de cadera",dose:"1–2 series × 10 repeticiones",gear:"Sin material",desc:"Lleva la cadera hacia atrás con rodillas ligeramente flexionadas y espalda neutra. Vuelve a estar de pie sin prisa."},
+ {name:"Sentadilla a silla",dose:"1–2 series × 8–10 repeticiones",gear:"Silla estable",desc:"Baja hacia una silla estable y vuelve a levantarte con control. Mantén los pies apoyados y las rodillas alineadas."},
+ {name:"Plancha inclinada",dose:"2 series × 10–15 segundos",gear:"Pared o mesa firme",desc:"Apoya las manos en una pared o superficie firme y mantén el cuerpo alineado. Respira con normalidad y detente si pierdes la postura."},
+ {name:"Rotación externa sin carga",dose:"1–2 series × 8 por lado",gear:"Sin material",desc:"Con el codo pegado al costado y doblado, gira el antebrazo hacia fuera lentamente. Usa un rango pequeño y sin dolor."}
+];
+const ROUTINES=[
+ {name:"DÍA A · MANO Y MUÑECA",hint:"Trabajo suave de muñeca y rotación del antebrazo.",items:[5,4,2,3,6]},
+ {name:"DÍA B · BRAZO Y AGARRE",hint:"Bíceps, braquial y agarre con resistencia ligera.",items:[1,0,8,6,14]},
+ {name:"DÍA C · ESPALDA Y HOMBROS",hint:"Fortalecimiento general y control de hombros.",items:[9,10,11,12,15,18]},
+ {name:"DÍA D · CONTROL Y MOVILIDAD",hint:"Sesión ligera de movilidad de muñeca, dedos y hombros.",items:[7,14,15,18,12]}
+];
+const DAYS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"], DAYIDX=[1,3,5];
+const QUOTES=["«Cada día me siento más fuerte.»","«El camino duro es el que enseña constancia.»","«Una repetición controlada vale más que diez con prisa.»","«Hoy toca cumplir, no demostrar.»","«La disciplina también sabe cuándo descansar.»","«Construye la base. La fuerza llega con tiempo.»"];
+const KEY="theGrindV1";
+let data=null;
+try{data=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){data=null;}
+data=data||{done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};
+data.done=data.done||[];data.missed=data.missed||[];data.logs=data.logs||[];data.best=data.best||0;data.xp=data.xp||0;data.time=data.time||"18:00";
+data.days=Array.isArray(data.days)?data.days:DAYIDX;
+let planOverride=null;
+const TZ="America/Mexico_City";
+const today=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));return `${v.year}-${v.month}-${v.day}`;};
+const parseDate=s=>new Date(s+"T12:00:00Z");
+const addDays=(s,n)=>new Date(parseDate(s).getTime()+n*86400000).toISOString().slice(0,10);
+const dayIndex=d=>(parseDate(d).getUTCDay()+6)%7;
+const fmt=d=>parseDate(d).toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function scheduled(d){return data.days.includes(dayIndex(d));}
+function dayDiff(a,b){return Math.round((parseDate(b)-parseDate(a))/86400000);}
+function streak(){
+ let n=0, d=today();
+ if(scheduled(d)&&!data.done.includes(d)) d=addDays(d,-1);
+ while(data.done.includes(d)){n++;d=addDays(d,-1);}
+ return n;
+}
+function syncMissed(){
+ const last=data.lastCheck||today(), now=today();
+ for(let i=0;i<Math.min(dayDiff(last,now),60);i++){let d=addDays(last,i);if(scheduled(d)&&!data.done.includes(d)&&!data.missed.includes(d))data.missed.push(d);}
+ data.lastCheck=now;save();
+}
+function level(){return Math.floor(data.xp/100)+1}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- Rotación A → B → C → D ---------- */
+function autoPlanIndex(){
+ const n=data.done.length, doneToday=data.done.includes(today());
+ const k=doneToday?n-1:n;
+ return ((k%ROUTINES.length)+ROUTINES.length)%ROUTINES.length;
+}
+function getRoutine(){
+ const auto=autoPlanIndex(), idx=planOverride===null?auto:planOverride;
+ const t=today(), doneToday=data.done.includes(t);
+ let label=doneToday?"Sesión de hoy completada":scheduled(t)?"Sesión de hoy":"Próxima sesión";
+ if(idx!==auto) label="Vista manual (la sesión que toca es "+ROUTINES[auto].name.split(" · ")[0]+")";
+ return {plan:ROUTINES[idx],idx,auto,label};
+}
+function logButtons(target){
+ target.querySelectorAll("[data-log-index]").forEach(b=>b.onclick=()=>openLog(Number(b.dataset.logIndex)));
+}
+function renderHomeExercises(){
+ const plan=ROUTINES[autoPlanIndex()];
+ document.getElementById("homeTitle").textContent=plan.name;
+ document.getElementById("homeCount").textContent=plan.items.length+" movimientos";
+ const target=document.getElementById("homeExercises");
+ target.innerHTML=plan.items.map((idx,n)=>{const e=EX[idx];return `<div class="exercise"><div class="num">${String(n+1).padStart(2,"0")}</div><div class="exinfo"><b>${e.name}</b><small>${e.dose} • ${e.gear}</small></div><button class="log-action" type="button" data-log-index="${idx}">REGISTRAR</button></div>`}).join("");
+ logButtons(target);
+}
+function renderRoutine(){
+ const {plan,idx,label}=getRoutine();
+ document.getElementById("routineLabel").textContent=plan.name;
+ document.getElementById("routineHint").textContent=label+" · "+plan.hint;
+ document.getElementById("planPicker").innerHTML=ROUTINES.map((r,i)=>`<button class="day ${i===idx?"on":""}" type="button" data-plan="${i}">${r.name.split(" · ")[0]}</button>`).join("");
+ document.querySelectorAll("#planPicker [data-plan]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.plan);planOverride=(i===autoPlanIndex())?null:i;renderRoutine();});
+ const target=document.getElementById("routineExercises");
+ target.innerHTML=plan.items.map((i,n)=>{const e=EX[i];return `<article class="detail"><h3>${n+1}. ${e.name}</h3><div class="dose">${e.dose} · ${e.gear}</div><p>${e.desc}</p><button class="secondary" type="button" data-log-index="${i}">REGISTRAR EJERCICIO</button></article>`}).join("");
+ logButtons(target);
+}
+
+/* ---------- Progreso ---------- */
+const RANKS=["RECLUTA","APRENDIZ","DISCIPLINADO","VETERANO","ÉLITE","LEYENDA","MAESTRO"];
+function renderProgress(){
+ const lvl=level(), rank=RANKS[Math.min(lvl-1,RANKS.length-1)], within=data.xp%100;
+ document.getElementById("rankName").textContent=rank;
+ document.getElementById("rankQuote").textContent=["Empieza con técnica.","La constancia forma la base.","Tu progreso se construye con paciencia.","La experiencia se gana sesión a sesión.","Control antes que carga.","La disciplina sostiene el progreso.","Entrena con inteligencia."][Math.min(lvl-1,6)];
+ document.getElementById("progressXP").textContent=data.xp;
+ document.getElementById("progressLevel").textContent=lvl;
+ document.getElementById("progressSessions").textContent=data.done.length;
+ document.getElementById("rpgBar").style.width=within+"%";
+ document.getElementById("rpgText").textContent=within+" / 100 XP • "+(100-within)+" XP para el siguiente nivel";
+ const sel=document.getElementById("logExercise");
+ if(!sel.options.length) sel.innerHTML=EX.map((e,i)=>`<option value="${i}">${e.name}</option>`).join("");
+ document.getElementById("logCount").textContent=data.logs.length+" registros";
+ document.getElementById("logHistory").innerHTML=data.logs.length?data.logs.slice().reverse().slice(0,12).map(x=>`<div class="exercise"><div class="num">KG</div><div class="exinfo"><b>${EX[x.exercise]?.name||"Ejercicio"}</b><small>${x.weight} kg • ${x.date}${x.note?" • "+escapeHTML(x.note):""}</small></div></div>`).join(""):'<p class="notice">Todavía no hay registros. Guarda tu primera carga para ver tu historial aquí.</p>';
+ const badges=[["Primera sesión",data.done.length>=1],["5 sesiones",data.done.length>=5],["10 sesiones",data.done.length>=10],["Nivel 5",lvl>=5],["Primer registro",data.logs.length>=1]];
+ document.getElementById("achievements").innerHTML=badges.map(([n,ok])=>`<div class="exercise achievement ${ok?"unlocked":"locked"}"><div class="num">${ok?"✓":"🔒"}</div><div class="exinfo"><b>${n}</b><small>${ok?"Desbloqueado":"Por desbloquear"}</small></div><span class="pill">${ok?"LOGRO":"BLOQUEADO"}</span></div>`).join("");
+}
+
+function render(){
+ syncMissed();
+ const s=streak(),t=today(),done=data.done.includes(t),isDay=scheduled(t);
+ document.getElementById("streak").textContent=s;document.getElementById("best").textContent=data.best;
+ document.getElementById("xp").textContent=data.xp;document.getElementById("level").textContent=level();document.getElementById("sessions").textContent=data.done.length;
+ document.getElementById("todayLabel").textContent=fmt(t);document.getElementById("quote").textContent=QUOTES[(s+data.done.length)%QUOTES.length];
+ document.getElementById("statusTitle").textContent=done?"Sesión completada. Buen trabajo.":isDay?"Hoy toca entrenar.":"Día de recuperación.";
+ document.getElementById("statusText").textContent=done?"Ya sumaste progreso hoy. Deja que el cuerpo se recupere.":isDay?"Haz la rutina con calma y técnica controlada.":"Descansar también forma parte del entrenamiento.";
+ document.getElementById("startBtn").textContent=done?"VER RUTINA":"EMPEZAR ENTRENAMIENTO";
+ document.getElementById("routineDone").disabled=done;document.getElementById("routineDone").textContent=done?"SESIÓN COMPLETADA":"MARCAR SESIÓN COMPLETADA";
+ document.getElementById("routineDone").style.opacity=done?".5":"1";
+ document.getElementById("totalDays").textContent=data.done.length;document.getElementById("missed").textContent=data.missed.length;
+ document.getElementById("nextLevel").textContent=level()*100-data.xp;
+ document.getElementById("levelName").textContent=["Recluta","Aprendiz","Constante","Veterano","Élite","Leyenda"][Math.min(level()-1,5)];
+ document.getElementById("xpbar").style.width=(data.xp%100)+"%";document.getElementById("xptext").textContent=(data.xp%100)+" / 100 XP";
+ document.getElementById("calendar").innerHTML=Array.from({length:14},(_,i)=>{let d=addDays(t,-(13-i));return `<span title="${fmt(d)}" style="display:inline-grid;place-items:center;width:34px;height:34px;margin:3px;border-radius:9px;background:${data.done.includes(d)?"#17432d":data.missed.includes(d)?"#4a1c27":"#202a37"};color:${data.done.includes(d)?"#71e0a1":data.missed.includes(d)?"#ff8792":"#aab4c2"};font-size:11px">${parseDate(d).getUTCDate()}</span>`}).join("");
+ renderHomeExercises();renderRoutine();renderProgress();
+}
+function complete(){
+ let t=today();if(data.done.includes(t))return;
+ if(!scheduled(t)){if(!confirm("Hoy no está marcado como día de entrenamiento. ¿Quieres registrar una sesión igualmente?"))return;}
+ data.done.push(t);data.missed=data.missed.filter(x=>x!==t);data.xp+=50;data.best=Math.max(data.best,streak());
+ planOverride=null;save();render();alert("¡Sesión registrada! +50 XP. Recuerda recuperarte.");
+}
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view===v));}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.getElementById("startBtn").onclick=()=>{planOverride=null;renderRoutine();show("routine");};
+document.getElementById("routineDone").onclick=complete;
+function openLog(index=0){
+ show("progress");
+ const sel=document.getElementById("logExercise");
+ if(sel.options.length) sel.value=String(index);
+ document.getElementById("logWeight").focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("quickLogBtn").onclick=()=>openLog(0);
+function renderDays(){
+ document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="day ${data.days.includes(i)?"on":""}" type="button" data-day="${i}">${d}</button>`).join("");
+ document.querySelectorAll("#days .day").forEach(b=>b.onclick=()=>{let i=+b.dataset.day;data.days=data.days.includes(i)?data.days.filter(x=>x!==i):[...data.days,i].sort((a,b)=>a-b);b.classList.toggle("on");save();render();});
+}
+document.getElementById("reminderTime").value=data.time;
+document.getElementById("saveSettings").onclick=async()=>{
+ data.time=document.getElementById("reminderTime").value;save();
+ if("Notification"in window){try{let p=await Notification.requestPermission();if(p==="granted")new Notification("THE GRIND",{body:"Tus recordatorios están activados cuando la app pueda ejecutarlos."});}catch(e){}}
+ alert("Preferencias guardadas. Abre la app cada día para revisar tu sesión.");
+};
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="the-grind-progreso.json";a.click();URL.revokeObjectURL(a.href);};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("¿Reiniciar toda tu racha y estadísticas?")){localStorage.removeItem(KEY);data={done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};planOverride=null;renderDays();render();}};
+document.getElementById("saveLog").onclick=()=>{
+ const exercise=Number(document.getElementById("logExercise").value);
+ const weight=Number(document.getElementById("logWeight").value);
+ const note=document.getElementById("logNote").value.trim();
+ if(!Number.isFinite(weight)||weight<=0||weight>50){alert("Escribe un peso válido mayor que 0 kg.");return;}
+ data.logs.push({exercise,weight,date:today(),note});
+ save();document.getElementById("logWeight").value="";document.getElementById("logNote").value="";
+ renderProgress();alert("Registro guardado.");
+};
+
+renderDays();render();
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+<script>
+/* THE GRIND · Mascota flotante (bolita azul con brazos y piernas)
+   Se instala sola al cargar la página. */
+(function(){
+ "use strict";
+ const SHOW_ON=["routine","streakView"];   // pestañas donde aparece: "home","routine","streakView","progress","settings"
+ const SIZE=78;                             // tamaño en px
+ const SPEED=46;                            // px por segundo al pasear
+ const BOTTOM_SAFE=86;                      // espacio para no tapar la barra inferior
+ const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ const css=`
+ #grindPet{position:fixed;left:0;top:0;width:${SIZE}px;height:${SIZE*1.12}px;z-index:4;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform;display:none}
+ #grindPet.dragging{cursor:grabbing}
+ #grindPet .flip{width:100%;height:100%;transition:transform .2s}
+ #grindPet svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px #0007) drop-shadow(0 0 14px #3aa0ff55)}
+ #grindPet .hop{width:100%;height:100%}
+ #grindPet.jump .hop{animation:gpJump .55s ease-out}
+ #grindPet .armL,#grindPet .armR,#grindPet .legL,#grindPet .legR{transform-box:view-box}
+ #grindPet .armL{transform-origin:17px 48px;animation:gpArmL 1.6s ease-in-out infinite alternate}
+ #grindPet .armR{transform-origin:63px 48px;animation:gpArmR 1.9s ease-in-out infinite alternate}
+ #grindPet .legL{transform-origin:33px 66px;animation:gpLeg 1.4s ease-in-out infinite alternate}
+ #grindPet .legR{transform-origin:47px 66px;animation:gpLeg 1.4s ease-in-out infinite alternate-reverse}
+ #grindPet.walk .legL,#grindPet.walk .legR{animation-duration:.38s}
+ #grindPet.walk .armL,#grindPet.walk .armR{animation-duration:.5s}
+ #grindPet.jump .armL,#grindPet.jump .armR{animation:gpCheer .25s ease-in-out infinite alternate}
+ #grindPet.jump .mouth{d:path("M33 45 Q40 56 47 45 Z")}
+ #grindPet .eye{animation:gpBlink 4.5s infinite;transform-origin:center;transform-box:fill-box}
+ #grindBubble{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) scale(.85);background:#f4f6fa;color:#10141c;font:800 12px/1.25 system-ui,-apple-system,sans-serif;padding:7px 10px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 16px #0006}
+ #grindBubble:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#f4f6fa}
+ #grindBubble.on{opacity:1;transform:translateX(-50%) scale(1)}
+ @keyframes gpArmL{from{transform:rotate(18deg)}to{transform:rotate(-26deg)}}
+ @keyframes gpArmR{from{transform:rotate(-18deg)}to{transform:rotate(26deg)}}
+ @keyframes gpLeg{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+ @keyframes gpCheer{from{transform:rotate(150deg)}to{transform:rotate(110deg)}}
+ @keyframes gpJump{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(4px) scale(1.12,.86)}60%{transform:translateY(-34px) scale(.92,1.1)}100%{transform:translateY(0) scale(1,1)}}
+ @keyframes gpBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+ `;
+ const style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
+
+ const svg=`
+ <svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+   <radialGradient id="gpBody" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#9fd8ff"/><stop offset=".45" stop-color="#3aa0ff"/><stop offset="1" stop-color="#1b5fd1"/></radialGradient>
+  </defs>
+  <g class="legL"><path d="M33 66 L31 80" stroke="#1b5fd1" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="30" cy="84" rx="8" ry="4.5" fill="#164aa6"/></g>
+  <g class="legR"><path d="M47 66 L49 80" stroke="#1b5fd1" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="84" rx="8" ry="4.5" fill="#164aa6"/></g>
+  <g class="armL"><path d="M17 48 L6 58" stroke="#1b5fd1" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="5" cy="59" r="4.2" fill="#2d82ec"/></g>
+  <g class="armR"><path d="M63 48 L74 58" stroke="#1b5fd1" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="75" cy="59" r="4.2" fill="#2d82ec"/></g>
+  <circle cx="40" cy="44" r="27" fill="url(#gpBody)"/>
+  <ellipse cx="31" cy="30" rx="8" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-30 31 30)"/>
+  <g class="eye"><circle cx="32" cy="40" r="5.6" fill="#fff"/><circle cx="33.4" cy="41" r="2.7" fill="#10141c"/></g>
+  <g class="eye"><circle cx="48" cy="40" r="5.6" fill="#fff"/><circle cx="49.4" cy="41" r="2.7" fill="#10141c"/></g>
+  <path class="mouth" d="M33 49 Q40 55 47 49" stroke="#10141c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <circle cx="25" cy="49" r="3.4" fill="#ff8fa3" opacity=".55"/><circle cx="55" cy="49" r="3.4" fill="#ff8fa3" opacity=".55"/>
+ </svg>`;
+
+ const pet=document.createElement("div");pet.id="grindPet";
+ pet.innerHTML=`<div id="grindBubble"></div><div class="flip"><div class="hop">${svg}</div></div>`;
+ document.body.appendChild(pet);
+ const flip=pet.querySelector(".flip"), bubble=pet.querySelector("#grindBubble");
+
+ let x=40,y=140,tx=x,ty=y,face=1,visible=false,dragging=false,waitUntil=0,last=performance.now(),t0=last,bubbleTimer=0;
+ const maxX=()=>Math.max(0,innerWidth-SIZE);
+ const maxY=()=>Math.max(10,innerHeight-SIZE*1.12-BOTTOM_SAFE);
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ function pick(){tx=Math.random()*maxX();ty=10+Math.random()*(maxY()-10);}
+
+ function streakText(){const el=document.getElementById("streak");return el?el.textContent.trim():"0";}
+ function say(msg,ms=2600){
+  bubble.textContent=msg;bubble.classList.add("on");
+  clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove("on"),ms);
+ }
+ function react(){
+  const s=Number(streakText())||0;
+  const lines=[
+   s>0?`🔥 Racha: ${s} ${s===1?"día":"días"}`:"🔥 ¡Empieza tu racha hoy!",
+   "¡Vamos, tú puedes!","Técnica primero 💪","Respira y controla la bajada","Una serie más, sin dolor","¡Eso es constancia!"
+  ];
+  say(lines[Math.floor(Math.random()*lines.length)]);
+  pet.classList.remove("jump");void pet.offsetWidth;pet.classList.add("jump");
+  setTimeout(()=>pet.classList.remove("jump"),600);
+  waitUntil=performance.now()+1200;
+ }
+
+ /* Arrastrar y tocar */
+ let sx=0,sy=0,ox=0,oy=0,moved=0;
+ pet.addEventListener("pointerdown",e=>{
+  dragging=true;moved=0;sx=e.clientX;sy=e.clientY;ox=e.clientX-x;oy=e.clientY-y;
+  pet.classList.add("dragging");pet.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ pet.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));
+  x=clamp(e.clientX-ox,0,maxX());y=clamp(e.clientY-oy,0,innerHeight-SIZE*1.12-10);
+ });
+ const end=()=>{
+  if(!dragging)return;dragging=false;pet.classList.remove("dragging");
+  if(moved<7)react();else{waitUntil=performance.now()+1500;pick();}
+ };
+ pet.addEventListener("pointerup",end);pet.addEventListener("pointercancel",end);
+
+ /* Celebrar al completar la sesión */
+ const done=document.getElementById("routineDone");
+ if(done)done.addEventListener("click",()=>setTimeout(()=>{if(visible){say("¡Sesión completada! +50 XP 🎉",3200);pet.classList.add("jump");setTimeout(()=>pet.classList.remove("jump"),600);}},60));
+
+ function activeView(){const v=document.querySelector(".view.active");return v?v.id:"";}
+ function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const show=SHOW_ON.includes(activeView());
+  if(show!==visible){
+   visible=show;pet.style.display=show?"block":"none";
+   if(show){x=clamp(x,0,maxX());y=clamp(y,0,maxY());pick();}
+  }
+  if(visible){
+   let walking=false;
+   if(!dragging&&now>=waitUntil){
+    const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);
+    if(d<5){waitUntil=now+(reduce?4000:1200+Math.random()*2800);pick();}
+    else{
+     const v=(reduce?SPEED*.35:SPEED)*dt;x+=dx/d*v;y+=dy/d*v;walking=true;
+     if(Math.abs(dx)>6)face=dx>0?1:-1;
+    }
+   }
+   x=clamp(x,0,maxX());y=clamp(y,0,innerHeight-SIZE*1.12-10);
+   const bob=dragging?0:Math.sin((now-t0)/520)*(reduce?0:6);
+   pet.style.transform=`translate(${x.toFixed(1)}px,${(y+bob).toFixed(1)}px)`;
+   flip.style.transform=`scaleX(${face})`;
+   pet.classList.toggle("walk",walking);
+  }
+  requestAnimationFrame(loop);
+ }
+ window.addEventListener("resize",()=>{x=clamp(x,0,maxX());y=clamp(y,0,maxY());pick();});
+ requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
