@@ -68,7 +68,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:560px;marg
     <p class="notice">Los avisos del navegador requieren permiso. Para recibirlos de forma fiable, instala la aplicación en la pantalla de inicio y permite las notificaciones. Algunos Android pueden limitar avisos si el navegador está cerrado; el recordatorio diario también se muestra dentro de la app.</p>
    </div>
    <div class="card"><b>Datos de la aplicación</b><p class="notice">Tu racha y tus sesiones se guardan en este dispositivo. No se envían a ningún servidor.</p><button class="secondary" id="exportBtn">Exportar mi progreso</button> <button class="secondary" id="resetBtn">Reiniciar datos</button></div>
-   <div class="foot">THE GRIND v2.1 • Hecho para entrenar en casa</div>
+   <div class="foot">THE GRIND v2.2 • Hecho para entrenar en casa</div>
   </section>
  </main>
 </div>
@@ -95,22 +95,24 @@ const QUOTES=["«Cada día me siento más fuerte.»","«El camino duro es el que
 const KEY="theGrindV1";
 let data=JSON.parse(localStorage.getItem(KEY)||"null")||{done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};
 data.logs=data.logs||[];
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
-const parseDate=s=>new Date(s+"T12:00:00");
-const dayIndex=d=>(parseDate(d).getDay()+6)%7;
-const fmt=d=>parseDate(d).toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"});
+const TZ="America/Mexico_City";
+const today=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));return `${v.year}-${v.month}-${v.day}`;};
+const parseDate=s=>new Date(s+"T12:00:00Z");
+const addDays=(s,n)=>new Date(parseDate(s).getTime()+n*86400000).toISOString().slice(0,10);
+const dayIndex=d=>(parseDate(d).getUTCDay()+6)%7;
+const fmt=d=>parseDate(d).toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 function scheduled(d){return data.days.includes(dayIndex(d));}
 function dayDiff(a,b){return Math.round((parseDate(b)-parseDate(a))/86400000);}
 function streak(){
  let n=0, d=today();
- if(scheduled(d)&&!data.done.includes(d)) d=new Date(parseDate(d).getTime()-86400000).toISOString().slice(0,10);
- while(data.done.includes(d)){n++;d=new Date(parseDate(d).getTime()-86400000).toISOString().slice(0,10);}
+ if(scheduled(d)&&!data.done.includes(d)) d=addDays(d,-1);
+ while(data.done.includes(d)){n++;d=addDays(d,-1);}
  return n;
 }
 function syncMissed(){
  const last=data.lastCheck||today(), now=today();
- for(let i=0;i<Math.min(dayDiff(last,now),60);i++){let d=new Date(parseDate(last).getTime()+i*86400000).toISOString().slice(0,10);if(scheduled(d)&&!data.done.includes(d)&&!data.missed.includes(d))data.missed.push(d);}
+ for(let i=0;i<Math.min(dayDiff(last,now),60);i++){let d=addDays(last,i);if(scheduled(d)&&!data.done.includes(d)&&!data.missed.includes(d))data.missed.push(d);}
  data.lastCheck=now;save();
 }
 function level(){return Math.floor(data.xp/100)+1}
@@ -153,7 +155,7 @@ function render(){
  document.getElementById("nextLevel").textContent=level()*100-data.xp;
  document.getElementById("levelName").textContent=["Recluta","Aprendiz","Constante","Veterano","Élite","Leyenda"][Math.min(level()-1,5)];
  document.getElementById("xpbar").style.width=(data.xp%100)+"%";document.getElementById("xptext").textContent=(data.xp%100)+" / 100 XP";
- document.getElementById("calendar").innerHTML=Array.from({length:14},(_,i)=>{let d=new Date(parseDate(t).getTime()-(13-i)*86400000).toISOString().slice(0,10);return `<span title="${fmt(d)}" style="display:inline-grid;place-items:center;width:34px;height:34px;margin:3px;border-radius:9px;background:${data.done.includes(d)?"#17432d":data.missed.includes(d)?"#4a1c27":"#202a37"};color:${data.done.includes(d)?"#71e0a1":data.missed.includes(d)?"#ff8792":"#aab4c2"};font-size:11px">${parseDate(d).getDate()}</span>`}).join("");
+ document.getElementById("calendar").innerHTML=Array.from({length:14},(_,i)=>{let d=addDays(t,-(13-i));return `<span title="${fmt(d)}" style="display:inline-grid;place-items:center;width:34px;height:34px;margin:3px;border-radius:9px;background:${data.done.includes(d)?"#17432d":data.missed.includes(d)?"#4a1c27":"#202a37"};color:${data.done.includes(d)?"#71e0a1":data.missed.includes(d)?"#ff8792":"#aab4c2"};font-size:11px">${parseDate(d).getUTCDate()}</span>`}).join("");
 }
 function complete(){let t=today();if(data.done.includes(t))return;if(!scheduled(t)){if(!confirm("Hoy no está marcado como día de entrenamiento. ¿Quieres registrar una sesión igualmente?"))return;}data.done.push(t);data.missed=data.missed.filter(x=>x!==t);data.xp+=50;data.best=Math.max(data.best,streak());save();render();alert("¡Sesión registrada! +50 XP. Recuerda recuperarte.");}
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view===v));}
