@@ -24,11 +24,12 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:560px;marg
    <div class="stats"><div class="stat"><b id="xp">0</b><span>XP TOTAL</span></div><div class="stat"><b id="level">1</b><span>NIVEL</span></div><div class="stat"><b id="sessions">0</b><span>SESIONES</span></div></div>
    <div class="section"><h2>SESIÓN DE HOY</h2><span class="muted" id="todayLabel"></span></div>
    <div id="todayStatus" class="card"><b id="statusTitle">Tu siguiente sesión te espera.</b><p class="muted" id="statusText">Completa tu rutina programada para mantener la racha.</p><button class="primary" id="startBtn">EMPEZAR ENTRENAMIENTO</button></div>
-   <div class="section"><h2>EJERCICIOS PRINCIPALES</h2><span class="muted">6 movimientos</span></div><div id="homeExercises"></div>
+   <div class="section"><h2 id="homeTitle">EJERCICIOS DE LA SESIÓN</h2><span class="muted" id="homeCount"></span></div><div id="homeExercises"></div>
   </section>
   <section id="routine" class="view">
    <div class="section"><h2 id="routineLabel">RUTINA EN CASA</h2><span class="pill">PLAN ROTATIVO</span></div>
-   <p class="notice" id="routineHint">La aplicación alterna tres sesiones diferentes según tus días configurados.</p>
+   <div class="days" id="planPicker"></div>
+   <p class="notice" id="routineHint">La aplicación alterna cuatro sesiones diferentes: A, B, C y D.</p>
    <p class="notice">Usa una mancuerna ligera que puedas controlar sin dolor. Empieza sin prisa y deja varias repeticiones en reserva. No hagas intentos máximos.</p>
    <div id="routineExercises"></div>
    <div class="card"><b>Reglas de entrenamiento</b><p class="notice">Calienta suavemente 5 minutos. Descansa 60–90 segundos entre series. Detente si aparece dolor, hormigueo o molestia en muñeca, codo u hombro. Los días libres son parte del progreso.</p></div>
@@ -69,7 +70,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:560px;marg
     <p class="notice">Los avisos del navegador requieren permiso. Para recibirlos de forma fiable, instala la aplicación en la pantalla de inicio y permite las notificaciones. Algunos Android pueden limitar avisos si el navegador está cerrado; el recordatorio diario también se muestra dentro de la app.</p>
    </div>
    <div class="card"><b>Datos de la aplicación</b><p class="notice">Tu racha y tus sesiones se guardan en este dispositivo. No se envían a ningún servidor.</p><button class="secondary" id="exportBtn">Exportar mi progreso</button> <button class="secondary" id="resetBtn">Reiniciar datos</button></div>
-   <div class="foot">THE GRIND v2.3 • Plan rotativo en casa</div>
+   <div class="foot">THE GRIND v2.5 • Plan rotativo A/B/C/D en casa</div>
   </section>
  </main>
 </div>
@@ -106,20 +107,25 @@ const EX=[
 const ROUTINES=[
  {name:"DÍA A · MANO Y MUÑECA",hint:"Trabajo suave de muñeca y rotación del antebrazo.",items:[5,4,2,3,6]},
  {name:"DÍA B · BRAZO Y AGARRE",hint:"Bíceps, braquial y agarre con resistencia ligera.",items:[1,0,8,6,14]},
- {name:"DÍA C · ESPALDA Y HOMBROS",hint:"Fortalecimiento general y control de hombros.",items:[9,10,11,12,15,18]}
+ {name:"DÍA C · ESPALDA Y HOMBROS",hint:"Fortalecimiento general y control de hombros.",items:[9,10,11,12,15,18]},
+ {name:"DÍA D · CONTROL Y MOVILIDAD",hint:"Sesión ligera de movilidad de muñeca, dedos y hombros.",items:[7,14,15,18,12]}
 ];
 const DAYS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"], DAYIDX=[1,3,5];
 const QUOTES=["«Cada día me siento más fuerte.»","«El camino duro es el que enseña constancia.»","«Una repetición controlada vale más que diez con prisa.»","«Hoy toca cumplir, no demostrar.»","«La disciplina también sabe cuándo descansar.»","«Construye la base. La fuerza llega con tiempo.»"];
 const KEY="theGrindV1";
-let data=JSON.parse(localStorage.getItem(KEY)||"null")||{done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};
-data.logs=data.logs||[];data.days=Array.isArray(data.days)?data.days:DAYIDX;
+let data=null;
+try{data=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){data=null;}
+data=data||{done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};
+data.done=data.done||[];data.missed=data.missed||[];data.logs=data.logs||[];data.best=data.best||0;data.xp=data.xp||0;data.time=data.time||"18:00";
+data.days=Array.isArray(data.days)?data.days:DAYIDX;
+let planOverride=null;
 const TZ="America/Mexico_City";
 const today=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));return `${v.year}-${v.month}-${v.day}`;};
 const parseDate=s=>new Date(s+"T12:00:00Z");
 const addDays=(s,n)=>new Date(parseDate(s).getTime()+n*86400000).toISOString().slice(0,10);
 const dayIndex=d=>(parseDate(d).getUTCDay()+6)%7;
 const fmt=d=>parseDate(d).toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
-function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
 function scheduled(d){return data.days.includes(dayIndex(d));}
 function dayDiff(a,b){return Math.round((parseDate(b)-parseDate(a))/86400000);}
 function streak(){
@@ -134,27 +140,44 @@ function syncMissed(){
  data.lastCheck=now;save();
 }
 function level(){return Math.floor(data.xp/100)+1}
-function renderExercises(target,limit=99){
- document.getElementById(target).innerHTML=EX.slice(0,limit).map((e,i)=>`<div class="exercise"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="exinfo"><b>${e.name}</b><small>${e.dose} • ${e.gear}</small></div>${i<EX.length?`<button class="log-action" type="button" data-log-index="${i}">REGISTRAR</button>`:''}</div>`).join("");
- document.querySelectorAll(`#${target} [data-log-index]`).forEach(b=>b.onclick=()=>openLog(Number(b.dataset.logIndex)));
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- Rotación A → B → C → D ---------- */
+function autoPlanIndex(){
+ const n=data.done.length, doneToday=data.done.includes(today());
+ const k=doneToday?n-1:n;
+ return ((k%ROUTINES.length)+ROUTINES.length)%ROUTINES.length;
 }
 function getRoutine(){
- const selected=[...data.days].sort((a,b)=>a-b);
- if(!selected.length)return {plan:ROUTINES[0],message:"Selecciona al menos un día de entrenamiento en Ajustes."};
- const todayIndex=dayIndex(today());
- let chosen=selected.indexOf(todayIndex), label="Sesión de hoy";
- if(chosen<0){const next=selected.find(d=>d>todayIndex);chosen=next===undefined?0:selected.indexOf(next);label="Próxima sesión programada";}
- return {plan:ROUTINES[chosen%ROUTINES.length],message:label+" · Alternancia automática según tus días configurados."};
+ const auto=autoPlanIndex(), idx=planOverride===null?auto:planOverride;
+ const t=today(), doneToday=data.done.includes(t);
+ let label=doneToday?"Sesión de hoy completada":scheduled(t)?"Sesión de hoy":"Próxima sesión";
+ if(idx!==auto) label="Vista manual (la sesión que toca es "+ROUTINES[auto].name.split(" · ")[0]+")";
+ return {plan:ROUTINES[idx],idx,auto,label};
 }
-function renderRoutine(){
- const {plan,message}=getRoutine();
- document.getElementById("routineLabel").textContent=plan.name;
- document.getElementById("routineHint").textContent=message+" "+plan.hint;
- const target=document.getElementById("routineExercises");
- target.innerHTML=plan.items.map((idx,n)=>{const e=EX[idx];return `<article class="detail"><h3>${n+1}. ${e.name}</h3><div class="dose">${e.dose} · ${e.gear}</div><p>${e.desc}</p><button class="secondary" type="button" data-log-index="${idx}">REGISTRAR EJERCICIO</button></article>`}).join("");
+function logButtons(target){
  target.querySelectorAll("[data-log-index]").forEach(b=>b.onclick=()=>openLog(Number(b.dataset.logIndex)));
 }
+function renderHomeExercises(){
+ const plan=ROUTINES[autoPlanIndex()];
+ document.getElementById("homeTitle").textContent=plan.name;
+ document.getElementById("homeCount").textContent=plan.items.length+" movimientos";
+ const target=document.getElementById("homeExercises");
+ target.innerHTML=plan.items.map((idx,n)=>{const e=EX[idx];return `<div class="exercise"><div class="num">${String(n+1).padStart(2,"0")}</div><div class="exinfo"><b>${e.name}</b><small>${e.dose} • ${e.gear}</small></div><button class="log-action" type="button" data-log-index="${idx}">REGISTRAR</button></div>`}).join("");
+ logButtons(target);
+}
+function renderRoutine(){
+ const {plan,idx,label}=getRoutine();
+ document.getElementById("routineLabel").textContent=plan.name;
+ document.getElementById("routineHint").textContent=label+" · "+plan.hint;
+ document.getElementById("planPicker").innerHTML=ROUTINES.map((r,i)=>`<button class="day ${i===idx?"on":""}" type="button" data-plan="${i}">${r.name.split(" · ")[0]}</button>`).join("");
+ document.querySelectorAll("#planPicker [data-plan]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.plan);planOverride=(i===autoPlanIndex())?null:i;renderRoutine();});
+ const target=document.getElementById("routineExercises");
+ target.innerHTML=plan.items.map((i,n)=>{const e=EX[i];return `<article class="detail"><h3>${n+1}. ${e.name}</h3><div class="dose">${e.dose} · ${e.gear}</div><p>${e.desc}</p><button class="secondary" type="button" data-log-index="${i}">REGISTRAR EJERCICIO</button></article>`}).join("");
+ logButtons(target);
+}
 
+/* ---------- Progreso ---------- */
 const RANKS=["RECLUTA","APRENDIZ","DISCIPLINADO","VETERANO","ÉLITE","LEYENDA","MAESTRO"];
 function renderProgress(){
  const lvl=level(), rank=RANKS[Math.min(lvl-1,RANKS.length-1)], within=data.xp%100;
@@ -168,11 +191,10 @@ function renderProgress(){
  const sel=document.getElementById("logExercise");
  if(!sel.options.length) sel.innerHTML=EX.map((e,i)=>`<option value="${i}">${e.name}</option>`).join("");
  document.getElementById("logCount").textContent=data.logs.length+" registros";
- document.getElementById("logHistory").innerHTML=data.logs.length?data.logs.slice().reverse().slice(0,12).map(x=>`<div class="exercise"><div class="num">KG</div><div class="exinfo"><b>${EX[x.exercise]?.name||"Ejercicio"}</b><small>${x.weight} kg • ${x.date}${x.note?" • "+escapeHTML(x.note):""}</small></div></div>`).join(""):'<p class="notice">Todavía no hay registros. Guarda tu primera carga cuando quieras.</p>';
+ document.getElementById("logHistory").innerHTML=data.logs.length?data.logs.slice().reverse().slice(0,12).map(x=>`<div class="exercise"><div class="num">KG</div><div class="exinfo"><b>${EX[x.exercise]?.name||"Ejercicio"}</b><small>${x.weight} kg • ${x.date}${x.note?" • "+escapeHTML(x.note):""}</small></div></div>`).join(""):'<p class="notice">Todavía no hay registros. Guarda tu primera carga para ver tu historial aquí.</p>';
  const badges=[["Primera sesión",data.done.length>=1],["5 sesiones",data.done.length>=5],["10 sesiones",data.done.length>=10],["Nivel 5",lvl>=5],["Primer registro",data.logs.length>=1]];
  document.getElementById("achievements").innerHTML=badges.map(([n,ok])=>`<div class="exercise achievement ${ok?"unlocked":"locked"}"><div class="num">${ok?"✓":"🔒"}</div><div class="exinfo"><b>${n}</b><small>${ok?"Desbloqueado":"Por desbloquear"}</small></div><span class="pill">${ok?"LOGRO":"BLOQUEADO"}</span></div>`).join("");
 }
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 function render(){
  syncMissed();
@@ -181,7 +203,7 @@ function render(){
  document.getElementById("xp").textContent=data.xp;document.getElementById("level").textContent=level();document.getElementById("sessions").textContent=data.done.length;
  document.getElementById("todayLabel").textContent=fmt(t);document.getElementById("quote").textContent=QUOTES[(s+data.done.length)%QUOTES.length];
  document.getElementById("statusTitle").textContent=done?"Sesión completada. Buen trabajo.":isDay?"Hoy toca entrenar.":"Día de recuperación.";
- document.getElementById("statusText").textContent=done?"Ya sumaste progreso hoy. Deja que el cuerpo se recupere.":isDay?"Hoy toca la sesión que corresponde en tu rotación.":"Día de recuperación. La próxima sesión aparecerá en Rutina.";
+ document.getElementById("statusText").textContent=done?"Ya sumaste progreso hoy. Deja que el cuerpo se recupere.":isDay?"Haz la rutina con calma y técnica controlada.":"Descansar también forma parte del entrenamiento.";
  document.getElementById("startBtn").textContent=done?"VER RUTINA":"EMPEZAR ENTRENAMIENTO";
  document.getElementById("routineDone").disabled=done;document.getElementById("routineDone").textContent=done?"SESIÓN COMPLETADA":"MARCAR SESIÓN COMPLETADA";
  document.getElementById("routineDone").style.opacity=done?".5":"1";
@@ -189,13 +211,18 @@ function render(){
  document.getElementById("nextLevel").textContent=level()*100-data.xp;
  document.getElementById("levelName").textContent=["Recluta","Aprendiz","Constante","Veterano","Élite","Leyenda"][Math.min(level()-1,5)];
  document.getElementById("xpbar").style.width=(data.xp%100)+"%";document.getElementById("xptext").textContent=(data.xp%100)+" / 100 XP";
- renderRoutine();renderProgress();
  document.getElementById("calendar").innerHTML=Array.from({length:14},(_,i)=>{let d=addDays(t,-(13-i));return `<span title="${fmt(d)}" style="display:inline-grid;place-items:center;width:34px;height:34px;margin:3px;border-radius:9px;background:${data.done.includes(d)?"#17432d":data.missed.includes(d)?"#4a1c27":"#202a37"};color:${data.done.includes(d)?"#71e0a1":data.missed.includes(d)?"#ff8792":"#aab4c2"};font-size:11px">${parseDate(d).getUTCDate()}</span>`}).join("");
+ renderHomeExercises();renderRoutine();renderProgress();
 }
-function complete(){let t=today();if(data.done.includes(t))return;if(!scheduled(t)){if(!confirm("Hoy no está marcado como día de entrenamiento. ¿Quieres registrar una sesión igualmente?"))return;}data.done.push(t);data.missed=data.missed.filter(x=>x!==t);data.xp+=50;data.best=Math.max(data.best,streak());save();render();alert("¡Sesión registrada! +50 XP. Recuerda recuperarte.");}
+function complete(){
+ let t=today();if(data.done.includes(t))return;
+ if(!scheduled(t)){if(!confirm("Hoy no está marcado como día de entrenamiento. ¿Quieres registrar una sesión igualmente?"))return;}
+ data.done.push(t);data.missed=data.missed.filter(x=>x!==t);data.xp+=50;data.best=Math.max(data.best,streak());
+ planOverride=null;save();render();alert("¡Sesión registrada! +50 XP. Recuerda recuperarte.");
+}
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view===v));}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
-document.getElementById("startBtn").onclick=()=>show("routine");
+document.getElementById("startBtn").onclick=()=>{planOverride=null;renderRoutine();show("routine");};
 document.getElementById("routineDone").onclick=complete;
 function openLog(index=0){
  show("progress");
@@ -205,12 +232,18 @@ function openLog(index=0){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("quickLogBtn").onclick=()=>openLog(0);
-function renderDays(){document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="day ${data.days.includes(i)?"on":""}" data-day="${i}">${d}</button>`).join("");document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{let i=+b.dataset.day;data.days=data.days.includes(i)?data.days.filter(x=>x!==i):[...data.days,i].sort();b.classList.toggle("on");save();renderRoutine();});}
+function renderDays(){
+ document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="day ${data.days.includes(i)?"on":""}" type="button" data-day="${i}">${d}</button>`).join("");
+ document.querySelectorAll("#days .day").forEach(b=>b.onclick=()=>{let i=+b.dataset.day;data.days=data.days.includes(i)?data.days.filter(x=>x!==i):[...data.days,i].sort((a,b)=>a-b);b.classList.toggle("on");save();render();});
+}
 document.getElementById("reminderTime").value=data.time;
-document.getElementById("saveSettings").onclick=async()=>{data.time=document.getElementById("reminderTime").value;save();if("Notification"in window){let p=await Notification.requestPermission();if(p==="granted")new Notification("THE GRIND",{body:"Tus recordatorios están activados cuando la app pueda ejecutarlos."});}alert("Preferencias guardadas. Abre la app cada día para revisar tu sesión.");};
+document.getElementById("saveSettings").onclick=async()=>{
+ data.time=document.getElementById("reminderTime").value;save();
+ if("Notification"in window){try{let p=await Notification.requestPermission();if(p==="granted")new Notification("THE GRIND",{body:"Tus recordatorios están activados cuando la app pueda ejecutarlos."});}catch(e){}}
+ alert("Preferencias guardadas. Abre la app cada día para revisar tu sesión.");
+};
 document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="the-grind-progreso.json";a.click();URL.revokeObjectURL(a.href);};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("¿Reiniciar toda tu racha y estadísticas?")){localStorage.removeItem(KEY);data={done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};renderDays();render();}};
-
+document.getElementById("resetBtn").onclick=()=>{if(confirm("¿Reiniciar toda tu racha y estadísticas?")){localStorage.removeItem(KEY);data={done:[],missed:[],best:0,xp:0,days:DAYIDX,time:"18:00",logs:[]};planOverride=null;renderDays();render();}};
 document.getElementById("saveLog").onclick=()=>{
  const exercise=Number(document.getElementById("logExercise").value);
  const weight=Number(document.getElementById("logWeight").value);
@@ -221,7 +254,7 @@ document.getElementById("saveLog").onclick=()=>{
  renderProgress();alert("Registro guardado.");
 };
 
-renderExercises("homeExercises",6);renderDays();render();
+renderDays();render();
 if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
 </body></html>
